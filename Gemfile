@@ -49,7 +49,7 @@ gem 'bootsnap', require: false
 
 gem 'dotenv-rails'
 
-gem 'passwordless', '~> 1.8'
+gem 'passwordless', '1.8.1'
 
 gem 'web-push'
 
