@@ -16,22 +16,6 @@ ENV RAILS_ENV="production" \
 RUN gem update --system --no-document && \
     gem install -N bundler
 
-# Ruby 4.0.10's default json (2.18.3) is affected by CVE-2026-54696 (fixed in 2.19.9).
-# Install 3.2.0, the version in Gemfile.lock, and delete the default copy so only it can load.
-RUN --mount=type=cache,id=dev-apt-cache,sharing=locked,target=/var/cache/apt \
-    --mount=type=cache,id=dev-apt-lib,sharing=locked,target=/var/lib/apt \
-    apt-get update -qq && \
-    apt-get install -y --no-install-recommends build-essential && \
-    gem install json -v 3.2.0 --no-document && \
-    rm -rf /usr/local/lib/ruby/gems/4.0.0/gems/json-2.18.3 \
-           /usr/local/lib/ruby/gems/4.0.0/specifications/default/json-2.18.3.gemspec \
-           /usr/local/lib/ruby/4.0.0/json.rb \
-           /usr/local/lib/ruby/4.0.0/json \
-           /usr/local/lib/ruby/4.0.0/*-linux/json && \
-    apt-get purge -y build-essential && \
-    apt-get autoremove -y && \
-    rm -rf /var/lib/apt/lists/*
-
 
 # Throw-away build stage to reduce size of final image
 FROM base AS build
