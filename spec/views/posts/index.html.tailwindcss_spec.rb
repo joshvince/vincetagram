@@ -3,13 +3,17 @@
 require 'rails_helper'
 
 RSpec.describe 'posts/index', type: :view do
+  let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
+
   before(:each) do
     assign(:posts, [
              Post.create!(
+               user:,
                caption: 'MyText',
                photo: nil
              ),
              Post.create!(
+               user:,
                caption: 'MyText',
                photo: nil
              )

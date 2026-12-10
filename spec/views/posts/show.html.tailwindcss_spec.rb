@@ -3,8 +3,11 @@
 require 'rails_helper'
 
 RSpec.describe 'posts/show', type: :view do
+  let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
+
   before(:each) do
     assign(:post, Post.create!(
+                    user:,
                     caption: 'MyText',
                     photo: nil
                   ))

@@ -43,9 +43,18 @@ RSpec.describe '/posts', type: :request do
   end
 
   describe 'GET /new' do
-    it 'renders a successful response' do
+    it 'renders a successful response to someone signed in' do
+      user = User.create!(name: 'Jo Bloggs', email: 'jo@example.com')
+      magic_link = Passwordless::Session.create!(authenticatable: user)
+      get "/sign_in/#{magic_link.identifier}/#{magic_link.token}"
+
       get new_post_url
       expect(response).to be_successful
+    end
+
+    it 'sends someone signed out to sign in' do
+      get new_post_url
+      expect(response).to redirect_to(auth_sign_in_path)
     end
   end
 

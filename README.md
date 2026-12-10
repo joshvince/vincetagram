@@ -18,7 +18,7 @@ Although we run the production application in docker, I haven't set up the devel
 - `bin/rake db:prepare` to create and migrate the database
 - `bin/dev` to start the application on port 3000
 
-Development and test never touch production data, even if `.env` holds the production values docker-compose uses. They refuse to boot if `DATABASE_URL` is set, store blobs in `storage/` rather than `BLOB_STORAGE_ROOT`, and copy uploads to `storage/archive` (`tmp/storage/archive` in test) rather than `FILE_STORAGE_ROOT`.
+Development and test never touch production data, even if `.env` holds the production values docker-compose uses. They use the local databases in `config/database.yml` whatever `DATABASE_URL` holds, store blobs in `storage/` rather than `BLOB_STORAGE_ROOT`, and copy uploads to `storage/archive` (`tmp/storage/archive` in test) rather than `FILE_STORAGE_ROOT`.
 
 # Production
 This is currently deployed on my home server using docker. You can see pretty much exactly how this works in the Dockerfile and docker-compose.yml files. Essentially, we manage the environment from an .env file on the box, using docker to expose volumes to interact with the database and the wider server (as assets are copied from our application to the archive containing my media.)

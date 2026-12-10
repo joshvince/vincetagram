@@ -3,8 +3,10 @@
 require 'rails_helper'
 
 RSpec.describe 'posts/edit', type: :view do
+  let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
   let(:post) do
     Post.create!(
+      user:,
       caption: 'MyText',
       photo: nil
     )
