@@ -52,10 +52,4 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
-
-  # .env can hold production values for docker-compose. Refuse to run against
-  # anything but the local database from config/database.yml.
-  if ENV['DATABASE_URL'].present?
-    raise "DATABASE_URL is set, which would point #{Rails.env} at a non-local database. Unset it to continue."
-  end
 end

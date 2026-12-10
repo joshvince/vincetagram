@@ -1,25 +1,23 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+require 'support/photo_helpers'
 
 RSpec.describe 'posts/index', type: :view do
+  let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
+
   before(:each) do
     assign(:posts, [
-             Post.create!(
-               caption: 'MyText',
-               photo: nil
-             ),
-             Post.create!(
-               caption: 'MyText',
-               photo: nil
-             )
+             Post.create!(user:, caption: 'Low tide', photo: solid_photo(width: 300, height: 200, rgb: [1, 2, 3])),
+             Post.create!(user:, caption: 'High tide', photo: solid_photo(width: 300, height: 200, rgb: [4, 5, 6]))
            ])
   end
 
-  it 'renders a list of posts' do
+  it 'renders each post with its caption and author' do
     render
-    cell_selector = Rails::VERSION::STRING >= '7' ? 'div>p' : 'tr>td'
-    assert_select cell_selector, text: Regexp.new('MyText'), count: 2
-    assert_select cell_selector, text: Regexp.new(nil.to_s), count: 2
+
+    assert_select 'p.caption', text: 'Low tide', count: 1
+    assert_select 'p.caption', text: 'High tide', count: 1
+    assert_select 'b.person-name', text: 'Jo Bloggs', count: 2
   end
 end
