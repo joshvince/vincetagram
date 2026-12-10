@@ -7,8 +7,8 @@ RSpec.describe 'posts/show', type: :view do
   let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
 
   before(:each) do
-    assign(:post, Post.create!(user:, caption: 'Low tide',
-                                      photo: solid_photo(width: 300, height: 200, rgb: [1, 2, 3])))
+    photo = solid_photo(width: 300, height: 200, rgb: [1, 2, 3])
+    assign(:post, Post.create!(user:, caption: 'Low tide', photo:))
   end
 
   it 'renders the caption and its author to someone signed out' do
