@@ -1,21 +1,20 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+require 'support/photo_helpers'
 
 RSpec.describe 'posts/show', type: :view do
   let(:user) { User.create!(name: 'Jo Bloggs', email: 'jo@example.com') }
 
   before(:each) do
-    assign(:post, Post.create!(
-                    user:,
-                    caption: 'MyText',
-                    photo: nil
-                  ))
+    assign(:post, Post.create!(user:, caption: 'Low tide',
+                                      photo: solid_photo(width: 300, height: 200, rgb: [1, 2, 3])))
   end
 
-  it 'renders attributes in <p>' do
+  it 'renders the caption and its author' do
     render
-    expect(rendered).to match(/MyText/)
-    expect(rendered).to match(//)
+
+    assert_select 'p.caption', text: 'Low tide'
+    assert_select 'b.person-name', text: 'Jo Bloggs'
   end
 end
