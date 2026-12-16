@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs RuboCop on the staged Ruby files and blocks the commit if it finds offenses.
+
+staged_files=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR)
+
+set --
+while IFS= read -r file; do
+  case "$file" in
+    *.rb | *.rake | *.ru | *.gemspec | *.jbuilder | Gemfile | Rakefile) set -- "$@" "$file" ;;
+  esac
+done <<STAGED
+$staged_files
+STAGED
+
+[ "$#" -eq 0 ] && exit 0
+
+if ! bin/rubocop --force-exclusion "$@"; then
+  echo "pre-commit: fix the RuboCop offenses above, then commit again." >&2
+  exit 1
+fi
