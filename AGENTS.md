@@ -4,6 +4,7 @@
 - This is a Ruby on Rails app. Prefer "The Rails Way" over all else when designing architecture.
 - When creating Rails DB migrations, always use the `bin/rails g migration` command so that you get an accurate timestamp
 - Run `bin/rubocop` on any changed files before opening a PR
+- The pre-commit hook (`.githooks/pre-commit`) runs RuboCop on staged files. Fix what it reports; never commit with `--no-verify`.
 
 ## Collaboration & Workflow
 - You are expected to be opening PRs, but merges and deploys happen manually, by the human.
