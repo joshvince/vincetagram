@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs RuboCop on the staged Ruby files and blocks the commit if it finds offenses.
 
-staged_files=$(git diff --cached --name-only --diff-filter=ACMR)
+staged_files=$(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR)
 
 set --
 while IFS= read -r file; do
