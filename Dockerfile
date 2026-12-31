@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version and Gemfile
-ARG RUBY_VERSION=4.0.10
+ARG RUBY_VERSION=4.1.0
 FROM --platform=linux/amd64 ruby:$RUBY_VERSION-slim AS base
 
 # Rails app lives here
