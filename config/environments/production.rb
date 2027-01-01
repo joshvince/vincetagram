@@ -83,8 +83,6 @@ Rails.application.configure do
   config.active_record.attributes_for_inspect = [ :id ]
 
   # Enable DNS rebinding protection and other `Host` header attacks.
-  config.hosts << 'vincetagram.vince.family'
-  config.hosts << 'vince.family'
   config.hosts << 'vincefamily.net'
   config.hosts << 'localhost'
   config.hosts << '192.168.1.79'
